@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff1f4"><title>جمعتنا</title>
+<style>
+:root{--pink:#fff0f3;--pink2:#ffe0e8;--orange:#ff934f;--orange2:#ffb16f;--ink:#493d43;--muted:#8b7b83;--white:#fff;--red:#e85b65;--blue:#4d86e8;--green:#54b98a;--purple:#9b7bd7;--shadow:0 10px 28px #9b65751c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff6f7,#fff0e8);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+button,input{font:inherit}button{border:0;cursor:pointer} .app{max-width:520px;margin:auto;min-height:100vh;padding:18px 16px 34px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{font-weight:950;font-size:25px;color:#e77d55;letter-spacing:.2px}.top-actions{display:flex;gap:8px}.round-icon{width:42px;height:42px;border-radius:15px;background:#fff;box-shadow:var(--shadow);color:#846d78;font-size:18px}
+.screen{display:none;animation:in .22s ease}.screen.active{display:block}@keyframes in{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}
+h1{font-size:27px;margin:10px 0 6px}h2{font-size:20px;margin:0 0 12px}p{color:var(--muted);line-height:1.6;margin:5px 0 16px}.hero{background:linear-gradient(135deg,#ffe0e8,#fff0d9);border-radius:28px;padding:25px 20px;box-shadow:var(--shadow);margin:14px 0 18px}.hero .eyebrow{font-size:12px;color:#b06d75;font-weight:800}.hero h1{font-size:33px}.hero p{max-width:300px}
+.btn{padding:14px 17px;border-radius:16px;font-weight:850;transition:.15s;box-shadow:0 5px 12px #9b65751a}.btn:active{transform:scale(.98)}.primary{background:var(--orange);color:#fff}.soft{background:#fff;color:#866f79}.pink{background:#ffe0e8;color:#b45b75}.blue{background:#e5edff;color:#356bc4}.red{background:#ffe5e6;color:#c33f4b}.green{background:#e0f5eb;color:#27875e}.purple{background:#eee7ff;color:#7754b5}.wide{width:100%}.row{display:flex;gap:10px}.row>*{flex:1}.panel{background:#fff;border-radius:22px;padding:16px;box-shadow:var(--shadow);margin:12px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{background:#fff;border:2px solid transparent;border-radius:19px;padding:12px 7px;text-align:center;box-shadow:var(--shadow);color:var(--ink)}.tile.selected{border-color:var(--orange);background:#fff8f2}.avatar{width:58px;height:58px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(145deg,#ffe3e9,#ffeacb);display:grid;place-items:center;color:#a95e6d;font-weight:950;font-size:21px;border:3px solid white;box-shadow:0 3px 12px #8d647522}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}.tile b{font-size:13px;display:block}.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 9px}.tab{white-space:nowrap;padding:10px 15px;border-radius:14px;background:#fff;color:#8a737e;font-weight:800}.tab.active{background:#ffeadb;color:#d56e35}
+.team-box{border-radius:22px;padding:15px;background:#fff;box-shadow:var(--shadow);min-height:150px}.team-box.redteam{border-top:6px solid var(--red)}.team-box.blueteam{border-top:6px solid var(--blue)}.team-title{font-weight:950;margin-bottom:10px}.members{display:flex;flex-wrap:wrap;gap:7px}.member{font-size:12px;background:#fff4f4;border-radius:12px;padding:7px 9px}.blueteam .member{background:#f0f5ff}.input{width:100%;padding:14px;border:1px solid #f0dfe4;border-radius:15px;background:#fff;outline:none;margin:7px 0;color:var(--ink)}.challenge{background:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow);text-align:center}.challenge .number{color:#d67a50;font-weight:900;font-size:13px}.challenge h2{font-size:23px;line-height:1.5;margin:12px 0}.answer{display:flex;gap:8px;margin-top:15px}.answer input{flex:1;min-width:0}.scoreline{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f4e9ec}.scoreline:last-child{border:0}.notice{font-size:12px;color:#9b7b85;background:#fff7f8;padding:12px;border-radius:14px;line-height:1.6}
+nav{position:sticky;bottom:10px;background:#fffE;border:1px solid #fff;border-radius:20px;box-shadow:0 8px 30px #7d59641c;padding:8px;display:flex;gap:5px;margin-top:22px;backdrop-filter:blur(10px)}nav button{flex:1;background:transparent;color:#9b8790;padding:9px 2px;border-radius:13px;font-size:11px;font-weight:800}nav button.active{background:#fff0e8;color:#d56e35}
+.hidden{display:none!important}.tag{display:inline-block;padding:5px 9px;border-radius:10px;background:#fff0e8;color:#c66e3d;font-size:11px;font-weight:900}
+@media(min-width:600px){.app{padding-top:26px}.hero{padding:32px}}
+</style></head>
+<body><main class="app">
+<header><div class="brand">جمعتنا</div><div class="top-actions"><button class="round-icon" onclick="toast('إعدادات اللعبة')">⚙</button><button class="round-icon" onclick="toast('جمعتنا تجمعنا')">♡</button></div></header>
+
+<section id="home" class="screen active">
+ <div class="hero"><div class="eyebrow">اللعب أحلى مع الأهل والأصدقاء</div><h1>حيّاكم في جمعتنا!</h1><p>اختاروا شخصياتكم، كوّنوا الفرق، وابدؤوا التحدي.</p><button class="btn primary wide" onclick="go('players')">ابدأ اللعب</button></div>
+ <div class="row"><button class="btn soft" onclick="go('characters')">الشخصيات</button><button class="btn soft" onclick="go('teams')">الفرق</button></div>
+ <div class="panel"><div class="section-head"><h2>كيف تلعبون؟</h2><span class="tag">٣ خطوات</span></div><div class="scoreline"><b>١. اختاروا اللاعبين</b><span class="small">الأسماء والشخصيات</span></div><div class="scoreline"><b>٢. قسّموا الفرق</b><span class="small">أحمر وأزرق</span></div><div class="scoreline"><b>٣. ابدأوا التحديات</b><span class="small">اجمعوا النقاط</span></div></div>
+</section>
+
+<section id="players" class="screen">
+ <h1>من بيلعب اليوم؟</h1><p>أضيفوا أسماء المشاركين قبل توزيع الفرق.</p>
+ <div class="panel"><input id="playerName" class="input" placeholder="اكتب اسم اللاعب"><button class="btn primary wide" onclick="addPlayer()">إضافة لاعب</button></div>
+ <div class="section-head"><h2>اللاعبون</h2><span class="tag" id="playerCount">٠ لاعبين</span></div><div id="playerList" class="panel"></div>
+ <button class="btn primary wide" onclick="go('characters')">اختيار الشخصيات</button>
+</section>
+
+<section id="characters" class="screen">
+ <h1>فريقنا وشخصياتنا</h1><p>اختار شخصية لكل لاعب. تبقى الشخصية نفسها عند تغيير الزي.</p>
+ <div class="tabs"><button class="tab active" data-tab="عام" onclick="setTab('عام',this)">عام</button><button class="tab" data-tab="مهن" onclick="setTab('مهن',this)">مهن</button></div>
+ <div id="characterGrid" class="grid"></div>
+ <div class="panel"><div class="small">اللاعب الحالي</div><b id="currentPlayer">أضف لاعباً أولاً</b><div class="row" style="margin-top:12px"><button class="btn soft" onclick="cyclePlayer(-1)">السابق</button><button class="btn primary" onclick="cyclePlayer(1)">التالي</button></div></div>
+ <button class="btn primary wide" onclick="go('teams')">التالي: توزيع الفرق</button>
+</section>
+
+<section id="teams" class="screen">
+ <h1>كوّنوا الفرق</h1><p>اختاروا الفريق لكل لاعب أو استخدموا التوزيع العشوائي.</p>
+ <div class="row"><button class="btn red" onclick="autoTeams()">توزيع عشوائي</button><button class="btn soft" onclick="clearTeams()">إعادة التوزيع</button></div>
+ <div class="row" style="margin-top:12px"><div class="team-box redteam"><div class="team-title" style="color:#d84e59">الفريق الأحمر</div><div id="redMembers" class="members"></div></div><div class="team-box blueteam"><div class="team-title" style="color:#467bdd">الفريق الأزرق</div><div id="blueMembers" class="members"></div></div></div>
+ <div class="panel"><h2>تغيير فريق لاعب</h2><select id="teamPlayer" class="input"></select><div class="row"><button class="btn red" onclick="moveTeam('red')">الأحمر</button><button class="btn blue" onclick="moveTeam('blue')">الأزرق</button></div></div>
+ <button class="btn primary wide" onclick="go('setup');renderQuestionEditor()">اختيار الأسئلة</button>
+</section>
+
+<section id="setup" class="screen">
+ <h1>جهّزوا الأسئلة</h1><p>اختاروا عدد الأسئلة، واكتبوا أسئلتكم، وحددوا الفريق لكل سؤال.</p>
+ <div class="panel"><div class="section-head"><h2>عدد الأسئلة</h2><span class="tag" id="questionCount">١٠ أسئلة</span></div><div class="row"><button class="btn soft" onclick="changeQuestionCount(-1)">−</button><button class="btn soft" onclick="changeQuestionCount(1)">+</button></div><p class="small">تقدرون تزيدون أو تنقصون من ٢ إلى ٣٠ سؤالاً.</p></div>
+ <div class="section-head"><h2>أسئلتكم وتوزيع الفرق</h2><span class="small">مثال: ٥ أحمر و٥ أزرق</span></div>
+ <div id="questionEditor"></div>
+ <button class="btn primary wide" onclick="startGame()">ابدأوا اللعب</button>
+</section>
+
+<section id="game" class="screen">
+ <div class="section-head"><span class="tag" id="roundLabel">الجولة ١</span><span class="small" id="roundCount">١ / ٦</span></div>
+ <div class="challenge"><div class="number">تحدّي جمعتنا</div><h2 id="question">اذكروا شيئاً...</h2><p id="hint">كل إجابة مناسبة تمنح فريقكم نقاطاً.</p><div class="answer"><input id="answerInput" class="input" placeholder="اكتب الإجابة"><button class="btn primary" onclick="submitAnswer()">إرسال</button></div></div>
+ <div class="panel"><div class="scoreline"><b style="color:#d84e59">الأحمر</b><strong id="redScore">٠</strong></div><div class="scoreline"><b style="color:#467bdd">الأزرق</b><strong id="blueScore">٠</strong></div></div>
+ <div class="row"><button class="btn soft" onclick="skipQuestion()">تخطي السؤال</button><button class="btn primary" onclick="nextQuestion()">التالي</button></div>
+ <p class="notice">ملاحظة: النقاط تُضاف للفريق المحدد في خانة الفريق النشط. اتفقوا على الإجابة معاً ثم أرسلوها.</p>
+</section>
+
+<section id="results" class="screen">
+ <div class="hero"><div class="eyebrow">انتهت الجولة</div><h1>يعطيكم العافية!</h1><p id="winnerText">النتيجة النهائية</p></div>
+ <div class="panel"><div class="scoreline"><b style="color:#d84e59">الفريق الأحمر</b><strong id="finalRed">٠</strong></div><div class="scoreline"><b style="color:#467bdd">الفريق الأزرق</b><strong id="finalBlue">٠</strong></div></div>
+ <button class="btn primary wide" onclick="restart()">العبوا مرة ثانية</button><button class="btn soft wide" style="margin-top:9px" onclick="go('home')">الرئيسية</button>
+</section>
+
+<nav id="nav"><button class="active" onclick="go('home',this)">الرئيسية</button><button onclick="go('players',this)">اللاعبون</button><button onclick="go('characters',this)">الشخصيات</button><button onclick="go('teams',this)">الفرق</button></nav>
+</main>
+<div id="toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#493d43;color:white;padding:11px 17px;border-radius:14px;display:none;font-size:13px"></div>
+<script>
+const characters=['الجد','العم','الخال','الخالة','الأم','الأب','الطفل','الولد','الأخت'];
+const professions=['شرطي','شرطية','طبيب','طبيبة','ممرض','ممرضة','طباخ','طباخة','رجل إطفاء','امرأة إطفاء','مهندس','مهندسة'];
+const defaultQuestions=['اذكروا أكلة يحبها أغلب الناس.','اذكروا شيئاً نأخذه معنا في السفر.','اذكروا مهنة تساعد الناس.','اذكروا لعبة جماعية ممتعة.','اذكروا مكاناً تحب العائلة زيارته.','اذكروا شيئاً لونه أحمر.','اذكروا حيواناً أليفاً.','اذكروا شيئاً نستخدمه في المدرسة.','اذكروا مدينة في الإمارات.','اذكروا لعبة يلعبها الأصدقاء.'];
+let questions=defaultQuestions.map((text,i)=>({text,team:i<5?'red':'blue'}));
+let players=[],current=0,tab='عام',round=0,scores={red:0,blue:0};
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1700)}
+function go(id,btn){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='characters')renderCharacters();if(id==='teams')renderTeams();if(id==='players')renderPlayers()}
+function addPlayer(){let v=document.getElementById('playerName').value.trim();if(!v)return toast('اكتب اسم اللاعب أولاً');if(players.length>=18)return toast('الحد الأقصى ١٨ لاعباً');players.push({name:v,character:characters[players.length%characters.length],profession:professions[players.length%professions.length],team:players.length%2?'blue':'red'});document.getElementById('playerName').value='';renderPlayers();toast('تمت إضافة اللاعب')}
+function renderPlayers(){document.getElementById('playerCount').textContent=ar(players.length)+' لاعبين';document.getElementById('playerList').innerHTML=players.length?players.map((p,i)=>`<div class="scoreline"><img class="mini-avatar" style="width:38px;height:38px;border-radius:50%;object-fit:cover" src="assets/character${characters.indexOf(p.character)+1}.png" alt="${p.character}"><b>${esc(p.name)}</b><span class="small">${p.character}</span><button class="tab" onclick="removePlayer(${i})">حذف</button></div>`).join(''):'<p>ما أضفتوا لاعبين للحين.</p>'}
+function removePlayer(i){players.splice(i,1);current=Math.max(0,Math.min(current,players.length-1));renderPlayers();renderCharacters()}
+function setTab(t,el){tab=t;document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===el));renderCharacters()}
+function renderCharacters(){let g=document.getElementById('characterGrid');g.innerHTML='';if(!players.length){g.innerHTML='<div class="panel" style="grid-column:1/-1">أضف لاعباً أولاً من صفحة اللاعبين.</div>';document.getElementById('currentPlayer').textContent='أضف لاعباً أولاً';return}
+document.getElementById('currentPlayer').textContent=players[current].name;
+let list=tab==='عام'?characters:professions;
+list.forEach((name,i)=>{let chosen=tab==='عام'?players[current].character===name:players[current].profession===name;let d=document.createElement('button');d.className='tile'+(chosen?' selected':'');let portrait=tab==='عام'?`<img src="assets/character${i+1}.png" alt="${name}">`:`<img src="assets/profession-${i}.jpg" alt="${name}">`;d.innerHTML=`<div class="avatar">${portrait}</div><b>${name}</b><span class="small">${tab==='عام'?'الشخصية الأصلية':'المهنة'}</span>`;d.onclick=()=>{if(tab==='عام')players[current].character=name;else players[current].profession=name;renderCharacters()};g.appendChild(d)})}
+function cyclePlayer(n){if(!players.length)return;current=(current+n+players.length)%players.length;renderCharacters()}
+function renderTeams(){document.getElementById('redMembers').innerHTML=players.filter(p=>p.team==='red').map(p=>`<span class="member">${esc(p.name)}</span>`).join('')||'<span class="small">لا أحد بعد</span>';document.getElementById('blueMembers').innerHTML=players.filter(p=>p.team==='blue').map(p=>`<span class="member">${esc(p.name)}</span>`).join('')||'<span class="small">لا أحد بعد</span>';document.getElementById('teamPlayer').innerHTML=players.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}
+function autoTeams(){players.forEach((p,i)=>p.team=i%2?'blue':'red');players.sort(()=>Math.random()-.5);renderTeams()}
+function clearTeams(){players.forEach((p,i)=>p.team=i%2?'blue':'red');renderTeams()}
+function moveTeam(t){let i=+document.getElementById('teamPlayer').value;if(!players[i])return toast('أضفوا لاعبين أولاً');players[i].team=t;renderTeams()}
+function changeQuestionCount(delta){let n=Math.max(2,Math.min(30,questions.length+delta));while(questions.length<n){let i=questions.length;questions.push({text:'اكتبوا سؤالكم هنا...',team:i%2===0?'red':'blue'})}while(questions.length>n)questions.pop();document.getElementById('questionCount').textContent=ar(questions.length)+' أسئلة';renderQuestionEditor()}
+function renderQuestionEditor(){let box=document.getElementById('questionEditor');if(!box)return;document.getElementById('questionCount').textContent=ar(questions.length)+' أسئلة';box.innerHTML=questions.map((q,i)=>`<div class="panel"><div class="section-head"><b>السؤال ${ar(i+1)}</b><span class="tag">${q.team==='red'?'الفريق الأحمر':'الفريق الأزرق'}</span></div><input class="input" value="${esc(q.text)}" aria-label="نص السؤال ${i+1}" oninput="questions[${i}].text=this.value"><div class="row"><button class="btn red" onclick="setQuestionTeam(${i},'red')">الأحمر</button><button class="btn blue" onclick="setQuestionTeam(${i},'blue')">الأزرق</button></div></div>`).join('')}
+function setQuestionTeam(i,t){questions[i].team=t;renderQuestionEditor()}
+function startGame(){if(players.length<2)return toast('أضيفوا لاعبين على الأقل');if(questions.some(q=>!q.text.trim()))return toast('اكتبوا كل الأسئلة أولاً');round=0;scores={red:0,blue:0};showQuestion();go('game')}
+function showQuestion(){let q=questions[round];document.getElementById('roundLabel').textContent='السؤال '+ar(round+1)+' — '+(q.team==='red'?'الأحمر':'الأزرق');document.getElementById('roundCount').textContent=ar(round+1)+' / '+ar(questions.length);document.getElementById('question').textContent=q.text;document.getElementById('answerInput').value='';document.getElementById('redScore').textContent=ar(scores.red);document.getElementById('blueScore').textContent=ar(scores.blue);document.getElementById('hint').textContent='هذا السؤال للفريق '+(q.team==='red'?'الأحمر':'الأزرق')+' — الإجابة المناسبة = ١٠ نقاط';}
+function submitAnswer(){let a=document.getElementById('answerInput').value.trim();if(!a)return toast('اكتبوا إجابة أولاً');let t=questions[round].team;scores[t]+=10;toast('تم تسجيل ١٠ نقاط للفريق '+(t==='red'?'الأحمر':'الأزرق'));nextQuestion(false)}
+function skipQuestion(){nextQuestion()}
+function nextQuestion(clear=true){if(round<questions.length-1){round++;showQuestion()}else finish()}
+function finish(){document.getElementById('finalRed').textContent=ar(scores.red);document.getElementById('finalBlue').textContent=ar(scores.blue);document.getElementById('winnerText').textContent=scores.red===scores.blue?'تعادل! كلكم فائزون':scores.red>scores.blue?'الفريق الأحمر فاز!':'الفريق الأزرق فاز!';go('results')}
+function restart(){go('home')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderPlayers();
+</script></body></html>
